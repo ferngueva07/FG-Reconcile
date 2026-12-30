@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FG-Reconcile · Invoice review</title>
+<style>*{box-sizing:border-box} :root{--ink:#182334;--muted:#586779;--border:#dfe4eb;--blue:#264ddd;--green:#08765c;--rust:#ac4316}body{margin:0;color:var(--ink);background:#f5f7fa;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main,header{width:min(94%,1400px);margin:auto}nav{background:white;border-bottom:1px solid var(--border)}header,.brand,button,.actions,.headline,.spread,.toolbar,.page,.tabs,footer,.flex,#filters,.summary,.value,.meter,.track{display:flex;align-items:center}header{gap:24px;height:68px}.brand{font-size:21px;font-weight:720;letter-spacing:-.9px;gap:10px;margin-right:24px}.avatar{display:grid;place-items:center;border-radius:50%;background:#e3ebff;color:#2749bd;font-size:14px;font-weight:700;width:34px;height:34px}.right{margin-left:auto}button,select,input,textarea{font:inherit;color:inherit}button,select,input,textarea{border:1px solid #d4dce5;border-radius:8px;background:white;font-size:14px;padding:10px 14px}button{font-weight:600;cursor:pointer;gap:8px;justify-content:center;line-height:20px;transition:background .16s,color .16s,transform .16s,box-shadow .16s}button:hover:not(:disabled){background:#edf2ff;color:var(--blue);border-color:#afc1ff}button:active:not(:disabled){transform:scale(.965)}button:disabled{opacity:.36;cursor:default}button.primary{background:var(--blue);color:white;border-color:transparent;box-shadow:0 2px 4px #163ca11f}button.primary:hover:not(:disabled){background:#173dc5;color:white;box-shadow:0 4px 12px #2449d42e}.plain,.navbtn,.tabs button,.stat{background:transparent;border:0;padding:0;color:var(--muted)}.navbtn{height:100%;border-bottom:3px solid transparent;border-radius:0;padding:3px 4px 0}.navbtn.current{border-color:var(--blue);color:var(--blue)}.headline,.spread,.toolbar,footer{justify-content:space-between;gap:10px}.headline{margin:30px 0 22px;align-items:flex-end}.eyebrow{font-size:12px;font-weight:650;color:var(--muted);letter-spacing:1.3px}.eyebrow span{margin:0 6px;color:#9ba8ba}.eyebrow b{letter-spacing:0;font-weight:500;color:var(--blue);font-size:14px}h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.2;letter-spacing:-1.5px;margin-top:6px}h2{font-size:23px;letter-spacing:-.8px}h3{font-size:16px}small,p,footer{color:var(--muted);font-size:14px}.actions,.flex{gap:10px}.panel,.summary{background:white;border:1px solid var(--border);border-radius:14px;box-shadow:0 2px 4px #152c5004;overflow:hidden}.summary{margin-bottom:22px;padding:18px 0}.stat{display:block;text-align:left;flex:1;padding:4px 2.2%;border-radius:0;border-right:1px solid var(--border);min-width:0;font-weight:500}.stat:last-child{border:none}.stat strong{display:block;font-size:clamp(22px,2.1vw,30px);letter-spacing:-1px;color:var(--ink);margin-top:3px;overflow-wrap:anywhere}.stat span{display:flex;gap:7px;align-items:center}.stat:first-child{flex:1.22;display:flex;justify-content:start;gap:16px}.ring{flex:none;width:63px;height:63px;border-radius:50%;display:grid;place-items:center}.ring b{border-radius:50%;background:white;width:49px;height:49px;display:grid;place-items:center;color:var(--ink);font-size:14px}.stat:nth-child(2) svg{color:var(--green)}.stat:nth-child(3) svg,.stat:nth-child(4) svg{color:var(--rust)}
+.desk{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(395px,1fr);gap:20px;align-items:start}.toolbar{padding:16px 18px}.tabs{gap:3px}.tabs button{padding:8px 11px;white-space:nowrap}.tabs button.on,#filterBtn.on{background:#e8eeff;color:#2448be}.tabs small{font-size:12px;color:inherit}.toolbar>button,.page button,[data-close],.square{padding:7px 10px}#filters{gap:8px;padding:0 18px 15px;animation:enter .2s}#filters input{min-width:0;flex:1}select{appearance:none;padding-right:30px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23586779' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{padding:13px 10px;border-bottom:1px solid #e9ecf1}th{background:#f8f9fb;color:var(--muted);font-weight:500;padding-block:10px}th button.plain{font-weight:500}td:first-child,th:first-child{padding-left:22px}td:last-child,th:last-child{padding-right:18px}td:nth-child(3),th:nth-child(3){text-align:right;white-space:nowrap}th:nth-child(3) button{margin-left:auto}td small{font-size:12px;display:block}td{overflow-wrap:anywhere}td b{font-weight:600}td button.plain{color:var(--ink);text-align:left;overflow-wrap:anywhere;max-width:180px}tbody tr{cursor:pointer;transition:background .16s}tbody tr:hover{background:#f5f8ff}tr.active,tr.active:hover{background:#edf2ff;box-shadow:inset 3px 0 var(--blue)}.active button.plain{color:var(--blue)}.tag{display:inline-flex;align-items:center;gap:5px;background:#fff0e5;color:#a4410f;border-radius:6px;padding:4px 8px;font-size:13px;font-weight:600;white-space:nowrap}.ok{background:#e3f6ed!important;color:#09694e!important}.page{padding:12px 18px;gap:7px}.page small{margin-right:auto}aside{padding:22px;overflow-wrap:anywhere}aside .spread{flex-wrap:wrap}.flex svg,button svg{flex:none}.invoice{animation:enter .25s}.total{font-size:30px;letter-spacing:-1px;font-weight:650;margin-top:10px}.value{justify-content:space-between;gap:8px}.matrix{border-block:1px solid var(--border);margin:17px 0 10px;padding:12px 0}.line{display:grid;grid-template-columns:1.4fr .7fr 1fr 1.15fr;gap:6px;font-size:14px;padding:6px 0}.line>*:not(:first-child){text-align:right}.line:first-child{color:var(--muted);font-size:13px}.warn{color:var(--rust);font-weight:700}.meter{justify-content:space-between;font-size:13px;color:var(--muted)}.track{height:6px;background:#e8eef6;margin:6px 0 14px;border-radius:8px;overflow:hidden}.track i{background:#149875;height:100%;transform-origin:left;animation:grow .42s}.note{font-size:14px;border-left:3px solid #df6929;background:#fff5e9;padding:12px 14px;color:#813411;border-radius:4px;margin:12px 0}.note.ok{border-color:var(--green)}.note button{margin-top:8px;padding:5px 10px;color:var(--ink)}summary{font-size:14px;color:#334e88;cursor:pointer}details{margin:12px 0}details[open] p{animation:enter .2s;margin:6px 0}.review{margin-top:18px}textarea{display:block;width:100%;resize:vertical;margin:8px 0 10px;line-height:1.4}.review button{flex:1}.review button:first-child{flex:2}footer{padding:22px 0;flex-wrap:wrap}dialog{width:min(550px,94%);max-height:90dvh;border:none;border-radius:15px;color:inherit;padding:24px;box-shadow:0 24px 90px #11214533}dialog[open]{animation:enter .24s}dialog::backdrop{background:#111d345c;backdrop-filter:blur(3px)}dialog p{margin:14px 0}dialog input{width:100%;margin:6px 0}dialog a{color:var(--blue);margin-right:15px}#files label{display:block;font-size:14px;font-weight:600;margin-top:12px}#files button{color:var(--blue)}#err{color:#aa2614}#events button{display:block;width:100%;text-align:left;margin-top:10px;overflow-wrap:anywhere}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#152338;color:white;padding:12px 20px;border-radius:9px;font-size:14px;pointer-events:none;box-shadow:0 6px 28px #182a4244}#toast:empty,[hidden]{display:none!important}button:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid #5279ff;outline-offset:2px}
+@keyframes enter{from{opacity:.25;transform:translateY(6px)}}@keyframes grow{from{transform:scaleX(0)}}
+@media(max-width:1140px){.tabs small{display:none}.toolbar{padding:12px}.tabs button{padding:7px}.stat:first-child{gap:8px}.desk{gap:12px}.tag{white-space:normal}}
+@media(max-width:980px){.desk{display:block}aside{display:none}aside.open{display:block;position:fixed;inset:0 0 0 auto;width:min(480px,100%);z-index:2;overflow:auto;border-radius:0;box-shadow:0 0 0 100vw #19284177}body:has(aside.open){overflow:hidden}.stat:first-child{flex:1}.ring{display:none}.navbtn{display:none}#historyBtn{display:flex;margin-left:auto}.right{margin-left:0}.avatar{display:none}.brand{margin-right:0}header{gap:14px}#rules span{display:none}.tabs small{display:inline}}
+@media(min-width:981px){.mobile{display:none}}
+@media(max-width:700px){.summary{display:grid;grid-template-columns:1fr 1fr;gap:14px 0;padding:14px 0}.stat{padding:2px 14px}.stat:nth-child(2){border:0}.headline{align-items:start;flex-direction:column;gap:16px;margin:20px 0}.actions{width:100%}.actions button{flex:1;padding-inline:6px}.tabs small{display:none}h1{font-size:30px}.tabs{gap:1px}.tabs button{padding:7px 5px;font-size:13px}#filterBtn{font-size:0;gap:0;padding:7px}.toolbar{padding:10px 7px;gap:2px}#filters{flex-wrap:wrap}#filters input{flex-basis:100%}td,th,th button.plain,td button.plain{font-size:12px}td,th{padding:12px 4px}td:first-child,th:first-child{padding-left:9px}td:last-child,th:last-child{padding-right:8px}.tag{font-size:12px;padding:4px}.tag svg{display:none}.brand{font-size:18px}.navbtn{font-size:13px}.line{font-size:13px}aside{padding:18px}footer{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.copy{font-weight:600;margin-top:8px}.stat strong{line-height:1.24}.stat:hover strong{color:var(--blue)}.tag svg{flex:none}.stat:first-child{line-height:1.4}#rows{animation:enter .2s}.line span{min-width:0}.review textarea:read-only{background:#f5f7fa}.tabs .on{animation:enter .18s}
+@media(max-width:980px){.stat:first-child{gap:6px}.ring{display:grid;width:42px;height:42px}.ring b{width:33px;height:33px;font-size:12px}.stat strong{font-size:20px}.stat:first-child strong{font-size:17px}.stat span{font-size:13px}}
+@media(max-width:420px){.stat{padding-inline:8px}.stat strong{font-size:18px}.stat:first-child strong{font-size:15px}.line{grid-template-columns:1.1fr .6fr 1fr 1.15fr}.tabs button{font-size:12px}.actions button{font-size:13px}}
+</style>
+<body><nav><header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#274fdf"/><path d="M7 10H19M7 16H15M7 22H11M15 21L18 24L26 14" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>FG-Reconcile</div>
+<button id="work" class="navbtn current" data-icon="inbox">Workspace</button><button class="navbtn" id="historyBtn" data-icon="history">Activity</button>
+<button class="right plain" id="rules" data-icon="help" aria-label="Matching rules"><span>Matching rules</span></button><div class="avatar" title="Fernando Guevara">FG</div></header></nav>
+<main><section class="headline"><div><div class="eyebrow">ACCOUNTS PAYABLE <span>/</span> <b id=source>Sample batch</b></div><h1>Invoice review</h1></div>
+<div class="actions"><button id="export" data-icon="down">Export report</button><button class="primary" id="importBtn" data-icon="up">Import CSVs</button></div></section>
+<section class="summary" id="metrics" aria-label="Batch totals"></section>
+<section class="desk"><div class="list panel"><div class="toolbar"><div class="tabs"><button>All</button><button>Flagged</button><button>Matched</button><button>Reviewed</button></div>
+<button id=filterBtn data-icon="filter" aria-label="Search and filter" title="Search and filter">Filter</button></div>
+<div id=filters hidden><input type=search id=search aria-label="Search invoices" placeholder="Invoice, PO, supplier or item"><select id=issue aria-label="Issue type"></select><button id=clear class=plain>Clear</button></div>
+<div class="scroll"><table><thead><tr><th><button class="plain" id=sortName>Invoice</button></th><th>Supplier</th><th><button id=sort class=plain>Amount</button></th><th>Result</th></tr></thead><tbody id=rows></tbody></table></div>
+<div class=page><small id=count></small><button id=prev data-icon=left aria-label="Previous page"></button><button id=next data-icon=right aria-label="Next page"></button></div></div>
+<aside id="detail" class="panel" aria-label="Invoice details"></aside></section>
+<footer>FG-Reconcile by Fernando Guevara <span>USD · Local processing · Export before refreshing</span></footer></main>
+<dialog id=upload><div class=spread><h2>Import a batch</h2><button data-close data-icon=close aria-label="Close"></button></div><p>Choose three UTF-8 CSV files. Use the sample files for the exact headers. All processing stays in this tab.</p>
+<form id=form><div id=files></div><p>Importing replaces this batch, its notes and activity. Export before switching.</p><p id=err role=alert></p><div class=spread><button type=button id=sampleBtn>Load sample data</button><button class=primary>Run reconciliation</button></div></form></dialog>
+<dialog id=help><div class=spread><h2>Matching rules</h2><button data-close data-icon=close aria-label="Close"></button></div>
+<p>Each invoice needs a purchase order, a matching supplier, the agreed unit price and enough recorded deliveries. Only invoiced orders are evaluated.</p>
+<h3>Partial deliveries and invoices</h3><p>Receipts are added by order. Partial billing is allowed. If total billed units exceed the order or deliveries, all affected bills for that supplier and order need review. Over-receipts are flagged too.</p>
+<h3>Duplicates</h3><p>Supplier and invoice IDs are compared after trimming spaces and ignoring case. Every repeated pair is flagged. For each order, the largest quantity per pair counts once. Wrong-supplier rows are excluded from totals. Check the original documents when copies differ.</p>
+<h3>Flagged value</h3><p>This is the sum of flagged rows at face value, including every duplicate. It does not measure savings. A price difference covers just the selected row’s unit price variance. Reviewing records a decision without approving payments or changing the match.</p>
+<h3>Import limits</h3><p>Use one item per unique purchase order, one row per invoice and unique receipt IDs. Use whole units from 1 to 999,999 and USD unit prices up to 9,999,999.99 without currency symbols. Exclude tax, credits and freight. Each file supports 5,000 rows and 2 MB. Refreshing clears this tab’s data.</p>
+<p><a href="data:text/plain;charset=utf-8,--%20SQLite%20check%20for%20validated%20CSVs%20loaded%20as%20orders%2C%20receipts%20and%20invoices.%0A--%20Use%20the%20sample%20column%20names%2C%20text%20identifiers%2C%20ASCII%20keys%20and%20numeric%20quantities.%0AWITH%20goods%20AS%20%28%0A%20SELECT%20upper%28trim%28po%29%29%20k%2C%20SUM%28quantity%29%20units%20FROM%20receipts%20GROUP%20BY%201%0A%29%2C%20bills%20AS%20%28%0A%20SELECT%20rowid%20seq%2C%20%2A%2C%20upper%28trim%28po%29%29%20k%2C%20upper%28trim%28vendor%29%29%20v%2C%20upper%28trim%28invoice%29%29%20i%2C%0A%20COUNT%28%2A%29%20OVER%20%28PARTITION%20BY%20upper%28trim%28vendor%29%29%2C%20upper%28trim%28invoice%29%29%29%20copies%20FROM%20invoices%0A%29%2C%20audit%20AS%20%28%0A%20SELECT%20b.%2A%2C%20o.quantity%20ordered%2C%20g.units%20received%2C%0A%20upper%28trim%28o.vendor%29%29%3Db.v%20supplier_ok%2C%0A%20ROUND%28o.unit_price%2A100%29%3DROUND%28b.unit_price%2A100%29%20price_ok%0A%20FROM%20bills%20b%20LEFT%20JOIN%20orders%20o%20ON%20b.k%3Dupper%28trim%28o.po%29%29%0A%20LEFT%20JOIN%20goods%20g%20ON%20g.k%3Db.k%0A%29%2C%20claims%20AS%20%28%0A%20SELECT%20k%2Cv%2Ci%2CMAX%28CAST%28quantity%20AS%20INTEGER%29%29%20units%20FROM%20audit%20WHERE%20supplier_ok%20GROUP%20BY%20k%2Cv%2Ci%0A%29%2C%20totals%20AS%20%28%0A%20SELECT%20k%2CSUM%28units%29%20billed%20FROM%20claims%20GROUP%20BY%20k%0A%29%0ASELECT%20seq%2Cinvoice%2Cpo%2CCASE%20WHEN%20copies%3D1%20AND%20supplier_ok%20AND%20price_ok%0A%20AND%20billed%3C%3DCAST%28ordered%20AS%20INTEGER%29%20AND%20billed%3C%3Dreceived%20AND%20received%3C%3DCAST%28ordered%20AS%20INTEGER%29%0A%20THEN%20%27Matched%27%20ELSE%20%27Flagged%27%20END%20result%0AFROM%20audit%20LEFT%20JOIN%20totals%20USING%28k%29%20ORDER%20BY%20seq%3B%0A" download="audit.sql">SQLite cross-check</a> </p></dialog>
+<dialog id=log><div class=spread><h2>Batch activity</h2><button data-close data-icon=close aria-label="Close"></button></div><p>Review decisions in this tab, newest first.</p><div id=events></div></dialog>
+<div id=toast role=status></div>
+<script>const headers=[['po','vendor','item','quantity','unit_price'],['receipt','po','quantity'],['invoice','vendor','po','quantity','unit_price']];
+const sample=[[],[],[]];
+[
+['Cedar Row','Task chairs',50,110,50,50,125],
+['Atlas Paper','Copy paper',80,32,60],
+['Forma Studio','Desk lamps',24,65],
+['Summit Freight','Pallets',40,42,0],
+['Oakline','Standing desks',18,390],
+['Linea Supply','Storage bins',100,14],
+['Forma Studio','Desk lamps',24,65,24,24,65,'INV-803'],
+['Westport','Filing cabinets',12,240,12,15],
+['Meridian Tech','Monitors',25,270],
+['Atlas Paper','Envelopes',70,18],
+['Cedar Row','Footrests',32,35],
+['Northstar','USB hubs',40,48,40,40,48,null,'Other Co'],
+['Studio & Co','Fabric rolls',45,22],
+['Oakline','Shelves',50,85],
+['Keystone','Cable trays',75,23],
+['Northstar','Keyboards',24,55],
+['Vale Lighting','LED fixtures',20,74],
+['Linea Supply','Clips',120,3.5]
+].forEach(([v,item,q,p,r=q,b=q,c=p,id,w=v],i)=>{
+let po='PO-'+(4201+i);
+sample[0].push([po,v,item,q,p]);if(r)sample[1].push(['GR-'+(250+i),po,r]);
+sample[2].push([id||'INV-'+(801+i),w,po,b,c])
+});
+const key=x=>x.trim().toUpperCase(), money=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+function csv(rows,safe=false){return rows.map(row=>row.map(v=>{let s=String(v);if(safe&&typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')}
+function parse(src,i){
+let rows=[],row=[],v='',quote=false,end=false;
+src=src.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')+'\n';
+for(let j=0;j<src.length;j++){
+let c=src[j];
+if(quote){if(c!='"')v+=c;else if(src[j+1]=='"'){v+=c;j++}else{quote=false;end=true}continue}
+if(c===','||c==='\n'){row.push(v.trim());v='';end=false;if(c==='\n'){if(row.length>1||row[0])rows.push(row);row=[]}}
+else if(c==='"'&&!v&&!end)quote=true;
+else if(end||c==='"')throw Error('Invalid quotes near row '+(rows.length+1));
+else v+=c
+}
+if(quote)throw Error('Unclosed CSV quote');
+const head=rows.shift();if(!head||head.length!==headers[i].length||head.some((v,j)=>v.toLowerCase()!==headers[i][j]))throw Error('Expected columns: '+headers[i].join(', '));
+if(rows.length>5000)throw Error('Maximum 5,000 rows per file');
+if(i===2&&!rows.length)throw Error('No invoices found');
+rows.forEach((r,n)=>{if(r.length!==headers[i].length||r.some(s=>!s||s.length>100||/[\x00-\x1f]/.test(s)))throw Error('Invalid or empty field on row '+(n+2))});return rows
+}
+function match(files){
+ const orders=new Map(),received=new Map(),receipts=new Set(),groups=new Map(),claims=new Map(),totals=new Map();
+ function num(s,price=false){
+  if(!(price?/^\d{1,7}(\.\d{1,2})?$/:/^[1-9]\d{0,5}$/).test(s))throw Error('Invalid '+(price?'unit price':'quantity')+' “'+s+'”');
+  return price?Math.round(Number(s)*100):Number(s)
+ }
+ for(let [po,v,item,q,p] of files[0]){
+  let k=key(po);if(orders.has(k))throw Error('Repeated purchase order '+po);
+  orders.set(k,{v,item,q:num(q),p:num(p,true)})
+ }
+ for(let [id,po,q] of files[1]){
+  let k=key(po);if(receipts.has(key(id)))throw Error('Repeated receipt '+id);
+  if(!orders.has(k))throw Error('Unknown receipt PO '+po);
+  receipts.add(key(id));if(!received.has(k))received.set(k,[]);
+  received.get(k).push({id,q:num(q)})
+ }
+ for(let [k,rs] of received)totals.set(k,rs.reduce((s,r)=>s+r.q,0))
+ let total=0;
+ const bills=files[2].map(([id,v,po,q,p],index)=>{
+  const k=key(po),o=orders.get(k),pair=JSON.stringify([key(v),key(id)]);
+  q=num(q);p=num(p,true);const amount=q*p;total+=amount;
+  if(!Number.isSafeInteger(total)||total>2**52)throw Error('Batch value too large');
+  if(!groups.has(pair))groups.set(pair,[]);
+  groups.get(pair).push(index);
+  const correct=o&&key(v)===key(o.v);
+  if(correct){
+   if(!claims.has(k))claims.set(k,new Map());
+   const m=claims.get(k);m.set(pair,Math.max(m.get(pair)||0,q))
+  }
+  return {index,id,v,po,o,k,q,p,amount,correct,pair,rs:received.get(k)||[],r:totals.get(k)||0}
+ });
+ const qty=new Map();
+ for(const [k,m] of claims)qty.set(k,[...m.values()].reduce((s,n)=>s+n,0));
+ return bills.map(x=>{
+  const {o,q,p,r,k,index,pair,correct}=x,billed=qty.get(k)||0,group=groups.get(pair);
+  const flags=[],notes=[];
+  function flag(a,b){flags.push(a);notes.push(b)}
+  if(group.length>1)flag('Duplicate',group.length+' rows share this supplier and invoice number. Compare the copies before releasing payment.');
+  if(!o)flag('Missing PO','No matching order. Request the original purchase order.');
+  else{
+   if(!correct)flag('Vendor mismatch','This order belongs to '+o.v+'. Confirm the supplier before processing.');
+   if(!r)flag('Missing receipt','No delivery is recorded. Request confirmation from receiving.');
+   if(p!==o.p)flag('Price variance','The invoice is '+money(Math.abs(p-o.p))+(p>o.p?' above':' below')+' the agreed unit price. Verify the rate with purchasing.');
+   if(r>o.q)flag('Over-receipt','Receipts exceed the order by '+(r-o.q)+' units. Check delivery records.');
+   if(correct&&billed>o.q)flag('Over order','This order has '+billed+' billed units, '+(billed-o.q)+' more than authorized.');
+   if(correct&&r&&billed>r)flag('Short receipt','Only '+r+' of '+billed+' billed units are recorded as received. Check for a pending delivery.');
+  }
+  return {...x,flags,notes,billed,group}
+ })
+}
+</script><script>const get=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),tabs=[...document.querySelectorAll('.tabs button')],names=['Purchase orders','Receipts','Invoices'];
+const paths={inbox:'M3 4h18v16H3zM3 13h5l2 3h4l2-3h5',history:'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l4 2',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3l-1 1v1M12 17h.1',down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',up:'M12 16V3M7 8l5-5 5 5M4 15v5h16v-5',filter:'M3 7h3m4 0h11M3 17h11m4 0h3M6 5h4v4H6zM14 15h4v4h-4z',left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',close:'M6 6l12 12M18 6L6 18',check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',alert:'M12 3L2 21h20ZM12 10v4m0 3h.1',cash:'M2 5h20v14H2zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',sort:'M8 4v16m-4-4 4 4 4-4M16 20V4m-4 4 4-4 4 4'};
+const icon=(name,size=17)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+let data=match(sample),filter=0,page=0,selected=0,sortKey='',direction=1,events=[],timer;
+function say(s){get('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>get('toast').textContent='',2800)}
+function download(name,rows,safe=false){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv(rows,safe)],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+get('export').onclick=()=>{download('FG-Reconcile-report',[['invoice','vendor','po','billed_qty','billed_price','amount','ordered_qty','ordered_price','received_qty','batch_po_qty','result','details','reviewed_at','note','input_row','order_vendor','item','price_difference_usd'],...data.map(x=>[x.id,x.v,x.po,x.q,x.p/100,x.amount/100,x.o?.q??'',x.o?x.o.p/100:'',x.r,x.billed,x.flags.join(' | ')||'Matched',x.notes.join(' '),x.review||'',x.note||'',x.index+2,x.o?.v||'',x.o?.item||'',x.o?(x.p-x.o.p)*x.q/100:''])],true);say('Export prepared · '+data.length+' invoices')};
+get('files').innerHTML=names.map((n,i)=>'<label>'+n+'<input type=file required accept=".csv,text/csv" id=f'+i+'></label><button type=button class=plain onclick="download(names['+i+'],[headers['+i+'],...sample['+i+']])">Download '+n.toLowerCase()+' CSV</button>').join('');
+function loadBatch(batch,name){
+ data=batch;events=[];sortKey='';get('source').textContent=name;get('upload').close();get('form').reset();get('err').textContent='';
+ get('issue').innerHTML='<option value="">All issues</option>'+[...new Set(data.flatMap(x=>x.flags))].map(f=>'<option>'+f+'</option>').join('');
+ filter=0;clearFilters();get('filters').hidden=true;closeDetail();get('filterBtn').classList.remove('on')
+}
+get('sampleBtn').onclick=()=>{if(confirm('Replace the current batch and review notes with sample data?'))loadBatch(match(sample),'Sample batch')};
+get('form').onsubmit=async e=>{
+ e.preventDefault();let files=names.map((n,i)=>get('f'+i).files[0]);try{
+ let raw=await Promise.all(files.map(async(f,i)=>{try{if(f.size>2000000)throw Error('File exceeds 2 MB');return parse(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()),i)}catch(err){throw Error(names[i]+': '+err.message)}}));
+ const batch=match(raw);if(!get('upload').open)return;
+ loadBatch(batch,'Imported batch');say('Reconciled '+data.length+' invoices')
+ }catch(err){get('err').textContent=err.message}
+};
+const flagged=x=>x.flags.length>0,sum=arr=>money(arr.reduce((s,x)=>s+x.amount,0));
+function visible(){
+ let query=get('search').value.trim().toLowerCase(),type=get('issue').value;
+ let list=data.filter(x=>[true,flagged(x),!flagged(x),!!x.review][filter]&&(!type||x.flags.includes(type))&&[x.id,x.v,x.po,x.o?.item,...x.flags].join(' ').toLowerCase().includes(query));
+ if(sortKey)list.sort((a,b)=>direction*(sortKey==='amount'?a.amount-b.amount:a.id.localeCompare(b.id,undefined,{numeric:true})));
+ return list
+}
+function restart(){page=0;selected=-1;render()}
+function clearFilters(){get('search').value='';get('issue').value='';restart()}
+function choose(i){filter=i;clearFilters()}
+tabs.forEach((b,i)=>b.onclick=()=>choose(i));
+get('search').oninput=get('issue').onchange=restart;get('clear').onclick=clearFilters;
+get('filterBtn').onclick=()=>{let f=get('filters');f.hidden=!f.hidden;get('filterBtn').classList.toggle('on',!f.hidden);if(f.hidden)clearFilters();else get('search').focus()};
+get('work').onclick=()=>{sortKey='';choose(0)};
+get('rules').onclick=()=>get('help').showModal();get('importBtn').onclick=()=>get('upload').showModal();
+get('historyBtn').onclick=()=>{
+ get('events').innerHTML=events.map(e=>'<button onclick="jump('+e.index+')">'+esc(data[e.index].id)+' / '+esc(data[e.index].po)+' · '+e.action+'<br><small>'+esc(e.time)+' · '+esc(e.note)+'</small></button>').join('')||'<p>No decisions yet. Add a note to an invoice and mark it reviewed.</p>';
+ get('log').showModal()
+};
+get('prev').onclick=()=>{page--;selected=-1;render()};get('next').onclick=()=>{page++;selected=-1;render()};
+function sortBy(k){direction=sortKey===k?-direction:k==='amount'?-1:1;sortKey=k;restart()}
+get('sort').onclick=()=>sortBy('amount');get('sortName').onclick=()=>sortBy('id');
+function render(){
+ const bad=data.filter(flagged),list=visible(),n=data.length,done=data.filter(x=>x.review).length,pct=Math.round((n-bad.length)*100/n);
+ page=Math.min(page,Math.max(0,Math.ceil(list.length/8)-1));
+ let start=page*8,part=list.slice(start,start+8);
+ get('metrics').innerHTML=[['Match rate',n+' invoices','',0],['Matched',n-bad.length,'check',2],['Flagged',bad.length,'alert',1],['Flagged value',sum(bad),'cash',1]].map(([name,val,c,i])=>'<button class=stat onclick="choose('+i+')" title="'+(c==='cash'?'Full invoice values including duplicates, not savings':'Show '+(c?name.toLowerCase():'all')+' invoices')+'">'+(!c?'<div class=ring style="background:conic-gradient(#2957df '+pct+'%,#e7edf7 0)"><b>'+pct+'%</b></div>':'')+'<div><span>'+(c?icon(c):'')+name+'</span><strong>'+val+'</strong></div></button>').join('');
+ tabs.forEach((b,i)=>{b.innerHTML=['All','Flagged','Matched','Reviewed'][i]+' <small>'+[n,bad.length,n-bad.length,done][i]+'</small>';b.className=i===filter?'on':'';b.setAttribute('aria-pressed',i===filter)});
+ for(let [id,k,label] of [['sort','amount','Amount'],['sortName','id','Invoice']])get(id).innerHTML=label+(sortKey===k?(direction>0?' ↑':' ↓'):icon('sort',13));
+ if(!part.some(x=>x.index===selected))selected=part[0]?.index??-1;
+ get('rows').innerHTML=part.map(x=>'<tr class="'+(selected===x.index?'active':'')+'" onclick="pick('+x.index+')"><td><button class=plain>'+esc(x.id)+'</button><small>'+esc(x.po)+'</small></td><td>'+esc(x.v)+'</td><td><b>'+money(x.amount)+'</b></td><td><span class="tag '+(flagged(x)?'':'ok')+'">'+icon(flagged(x)?'alert':'check',14)+(x.flags[0]||'Matched')+(x.flags.length>1?' +'+(x.flags.length-1):'')+'</span>'+(x.review?'<small>✓ Reviewed</small>':'')+'</td></tr>').join('')||'<tr><td colspan=4>No matching invoices. <button class=plain onclick="choose(0)">Show all</button></td></tr>';
+ get('count').textContent=(list.length?start+1:0)+'–'+(start+part.length)+' of '+list.length+' invoices';
+ get('prev').disabled=!page;get('next').disabled=start+8>=list.length;
+ detail(list)
+}
+function jump(i){
+ get('log').close();let list=visible();
+ if(!list.some(x=>x.index===i)){filter=0;get('search').value='';get('issue').value='';list=visible()}
+ page=Math.floor(list.findIndex(x=>x.index===i)/8);pick(i)
+}
+function pick(i){selected=i;render();get('detail').classList.add('open');get('detail').scrollTop=0}
+function closeDetail(){get('detail').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))closeDetail()});
+function line(a,b,c,d){return '<div class=line><span>'+a+'</span><span>'+b+'</span><span>'+c+'</span><span>'+d+'</span></div>'}
+function nextCopy(x){return data[x.group[(x.group.indexOf(x.index)+1)%x.group.length]]}
+function detail(list){
+ let x=data[selected],d=get('detail');if(!x){closeDetail();d.innerHTML='<p>Change the filters to view an invoice.</p>';return}
+ let idx=list.indexOf(x),o=x.o,diff=o?(x.p-o.p)*x.q:0;
+ d.innerHTML='<div class=spread><div class=flex><button aria-label="Back to invoices" class="mobile square" onclick="closeDetail()">'+icon('left')+'</button><h2>'+esc(x.id)+'</h2></div><div class=flex><small>'+(idx+1)+' / '+list.length+'</small>'+[-1,1].map(a=>'<button class=square aria-label="'+(a===1?'Next':'Previous')+' invoice" '+(list[idx+a]?'onclick="jump('+list[idx+a].index+')"':'disabled')+'>'+icon(a===1?'right':'left')+'</button>').join('')+'</div></div>'+
+ '<div class=invoice><p>'+esc(x.v)+' · '+esc(x.po)+'</p><div class=value><div class=total>'+money(x.amount)+'</div><span class="tag '+(flagged(x)?'':'ok')+'">'+(flagged(x)?'Flagged':'Matched')+'</span></div><p>'+esc(o?.item||'Order unavailable')+'</p>'+
+ '<div class=matrix>'+line('Document','Units','Unit price','Total')+line('Order',o?.q??'—',o?money(o.p):'—',o?money(o.q*o.p):'—')+line('Received',x.r,'—','—')+line('<b>Invoice</b>',x.q,diff?'<b class=warn>'+money(x.p)+'</b>':money(x.p),money(x.amount))+'</div>'+
+ (o?'<div class=meter><span>Delivery progress</span><b>'+x.r+' / '+o.q+' units</b></div><div class=track><i style="width:'+Math.min(100,100*x.r/o.q)+'%"></i></div>':'')+
+ '<details><summary>Order activity · '+x.rs.length+' '+(x.rs.length===1?'receipt':'receipts')+'</summary><p>Batch billed units: '+x.billed+' · Invoice file row '+(x.index+2)+'</p>'+x.rs.map(r=>'<p>'+esc(r.id)+' · '+r.q+' units</p>').join('')+'</details>'+
+ (x.flags.map((f,i)=>'<div class=note><div class=spread><b>'+f+'</b>'+(f==='Price variance'?'<b>'+(diff>0?'+':'')+money(diff)+'</b>':'')+'</div>'+esc(x.notes[i])+(f==='Duplicate'?'<div class=copy>Next copy · '+esc(nextCopy(x).po)+' · '+money(nextCopy(x).amount)+' · Row '+(nextCopy(x).index+2)+'</div><button onclick="jump('+nextCopy(x).index+')">View next copy</button>':'')+'</div>').join('')||'<div class="note ok">Supplier, price and quantities pass all checks.</div>')+
+ '<div class=review><div class=spread><h3>Review note</h3><small>'+(x.review?'✓ Reviewed':'')+'</small></div><textarea rows=2 id=note aria-label="Review note" placeholder="Record your decision or next step…" '+(x.review?'readonly':'')+'></textarea><div class=flex><button class=primary id=review>'+(x.review?'Reopen review':icon('check')+' Mark reviewed')+'</button><button id=skip>Next open</button></div></div></div>';
+ get('note').value=x.note||'';get('note').oninput=e=>x.note=e.target.value;
+ get('skip').onclick=()=>{let n=list.slice(idx+1).concat(list.slice(0,idx)).find(t=>!t.review);if(n)jump(n.index);else say('No other open invoices in this view')};
+ get('review').onclick=()=>{
+  if(!x.review&&!x.note?.trim()){say('Enter a review note first');get('note').focus();return}
+  x.review=x.review?'':new Date().toISOString();const action=x.review?'Reviewed':'Reopened';
+  events.unshift({index:x.index,action,time:new Date().toLocaleString(),note:x.note});say(x.id+' · '+action);render()
+ }
+}
+loadBatch(data,'Sample batch');
+</script></body></html>

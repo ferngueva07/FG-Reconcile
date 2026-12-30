@@ -1,0 +1,13 @@
+{
+  "name": "fg-reconcile",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Browser-based three-way invoice matching and exception review.",
+  "scripts": {
+    "test": "node test.cjs && node test-dataset.cjs",
+    "verify:sql": "python verify.py",
+    "build:offline": "python offline.py",
+    "dev": "python -m http.server 4173 --directory dist"
+  },
+  "engines": {"node": ">=18"}
+}

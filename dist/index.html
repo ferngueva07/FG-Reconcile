@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FG-Reconcile · Invoice review</title>
+<link rel="stylesheet" href="style.css">
+<body><nav><header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#274fdf"/><path d="M7 10H19M7 16H15M7 22H11M15 21L18 24L26 14" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>FG-Reconcile</div>
+<button id="work" class="navbtn current" data-icon="inbox">Workspace</button><button class="navbtn" id="historyBtn" data-icon="history">Activity</button>
+<button class="right plain" id="rules" data-icon="help" aria-label="Matching rules"><span>Matching rules</span></button><div class="avatar" title="Fernando Guevara">FG</div></header></nav>
+<main><section class="headline"><div><div class="eyebrow">ACCOUNTS PAYABLE <span>/</span> <b id=source>Sample batch</b></div><h1>Invoice review</h1></div>
+<div class="actions"><button id="export" data-icon="down">Export report</button><button class="primary" id="importBtn" data-icon="up">Import CSVs</button></div></section>
+<section class="summary" id="metrics" aria-label="Batch totals"></section>
+<section class="desk"><div class="list panel"><div class="toolbar"><div class="tabs"><button>All</button><button>Flagged</button><button>Matched</button><button>Reviewed</button></div>
+<button id=filterBtn data-icon="filter" aria-label="Search and filter" title="Search and filter">Filter</button></div>
+<div id=filters hidden><input type=search id=search aria-label="Search invoices" placeholder="Invoice, PO, supplier or item"><select id=issue aria-label="Issue type"></select><button id=clear class=plain>Clear</button></div>
+<div class="scroll"><table><thead><tr><th><button class="plain" id=sortName>Invoice</button></th><th>Supplier</th><th><button id=sort class=plain>Amount</button></th><th>Result</th></tr></thead><tbody id=rows></tbody></table></div>
+<div class=page><small id=count></small><button id=prev data-icon=left aria-label="Previous page"></button><button id=next data-icon=right aria-label="Next page"></button></div></div>
+<aside id="detail" class="panel" aria-label="Invoice details"></aside></section>
+<footer>FG-Reconcile by Fernando Guevara <span>USD · Local processing · Export before refreshing</span></footer></main>
+<dialog id=upload><div class=spread><h2>Import a batch</h2><button data-close data-icon=close aria-label="Close"></button></div><p>Choose three UTF-8 CSV files. Use the sample files for the exact headers. All processing stays in this tab.</p>
+<form id=form><div id=files></div><p>Importing replaces this batch, its notes and activity. Export before switching.</p><p id=err role=alert></p><div class=spread><button type=button id=sampleBtn>Load sample data</button><button class=primary>Run reconciliation</button></div></form></dialog>
+<dialog id=help><div class=spread><h2>Matching rules</h2><button data-close data-icon=close aria-label="Close"></button></div>
+<p>Each invoice needs a purchase order, a matching supplier, the agreed unit price and enough recorded deliveries. Only invoiced orders are evaluated.</p>
+<h3>Partial deliveries and invoices</h3><p>Receipts are added by order. Partial billing is allowed. If total billed units exceed the order or deliveries, all affected bills for that supplier and order need review. Over-receipts are flagged too.</p>
+<h3>Duplicates</h3><p>Supplier and invoice IDs are compared after trimming spaces and ignoring case. Every repeated pair is flagged. For each order, the largest quantity per pair counts once. Wrong-supplier rows are excluded from totals. Check the original documents when copies differ.</p>
+<h3>Flagged value</h3><p>This is the sum of flagged rows at face value, including every duplicate. It does not measure savings. A price difference covers just the selected row’s unit price variance. Reviewing records a decision without approving payments or changing the match.</p>
+<h3>Import limits</h3><p>Use one item per unique purchase order, one row per invoice and unique receipt IDs. Use whole units from 1 to 999,999 and USD unit prices up to 9,999,999.99 without currency symbols. Exclude tax, credits and freight. Each file supports 5,000 rows and 2 MB. Refreshing clears this tab’s data.</p>
+<p><a href="audit.sql" download>SQLite cross-check</a> <a href="FG-Reconcile.html" download>Offline app</a></p></dialog>
+<dialog id=log><div class=spread><h2>Batch activity</h2><button data-close data-icon=close aria-label="Close"></button></div><p>Review decisions in this tab, newest first.</p><div id=events></div></dialog>
+<div id=toast role=status></div>
+<script src="engine.js"></script><script src="app.js"></script></body></html>
